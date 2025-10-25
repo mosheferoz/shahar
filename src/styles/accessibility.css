@@ -1,0 +1,286 @@
+/**
+ * Accessibility Styles
+ * תואם לתקן ישראלי 5568 ו-WCAG 2.1 Level AA
+ */
+
+/* Skip to main content link */
+.skip-link {
+  position: absolute;
+  top: -9999px;
+  left: -9999px;
+  z-index: 9999;
+  padding: 1rem 2rem;
+  background-color: #D4AF37;
+  color: #000;
+  text-decoration: none;
+  font-weight: bold;
+  border-radius: 0 0 8px 0;
+  box-shadow: 0 4px 20px rgba(212, 175, 55, 0.5);
+}
+
+.skip-link:focus {
+  position: fixed;
+  top: 0;
+  left: 0;
+}
+
+/* High Contrast Mode - ניגודיות גבוהה */
+.high-contrast {
+  --primary-color: #FFD700;
+  --background-color: #000000;
+  --text-color: #FFFFFF;
+}
+
+.high-contrast * {
+  background-color: #000 !important;
+  color: #FFF !important;
+  border-color: #FFF !important;
+}
+
+.high-contrast a {
+  color: #FFD700 !important;
+  text-decoration: underline !important;
+}
+
+.high-contrast button,
+.high-contrast input,
+.high-contrast textarea,
+.high-contrast select {
+  background-color: #000 !important;
+  color: #FFF !important;
+  border: 2px solid #FFF !important;
+}
+
+.high-contrast img,
+.high-contrast video {
+  filter: contrast(1.2) brightness(1.1);
+}
+
+/* Highlight Links - הדגשת קישורים */
+.highlight-links a {
+  background-color: #FFD700 !important;
+  color: #000 !important;
+  padding: 2px 4px !important;
+  border-radius: 2px !important;
+  text-decoration: underline !important;
+  font-weight: 600 !important;
+}
+
+/* Highlight Headings - הדגשת כותרות */
+.highlight-headings h1,
+.highlight-headings h2,
+.highlight-headings h3,
+.highlight-headings h4,
+.highlight-headings h5,
+.highlight-headings h6 {
+  background-color: #D4AF37 !important;
+  color: #000 !important;
+  padding: 8px !important;
+  border-right: 5px solid #FFD700 !important;
+  margin-bottom: 16px !important;
+}
+
+/* Readable Font - גופן קריא */
+.readable-font,
+.readable-font * {
+  font-family: Arial, Helvetica, sans-serif !important;
+}
+
+/* Text Spacing - מרווח טקסט */
+.text-spacing * {
+  line-height: 1.8 !important;
+  letter-spacing: 0.12em !important;
+  word-spacing: 0.16em !important;
+}
+
+.text-spacing p,
+.text-spacing li,
+.text-spacing div {
+  margin-bottom: 1em !important;
+}
+
+/* Cursor Size - גודל סמן */
+.cursor-large,
+.cursor-large * {
+  cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32"><path d="M2 2 L2 28 L10 20 L15 28 L18 27 L13 19 L23 19 Z" fill="white" stroke="black" stroke-width="1"/></svg>'), auto !important;
+}
+
+.cursor-extra-large,
+.cursor-extra-large * {
+  cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48"><path d="M3 3 L3 42 L15 30 L22.5 42 L27 40.5 L19.5 28.5 L34.5 28.5 Z" fill="white" stroke="black" stroke-width="2"/></svg>'), auto !important;
+}
+
+/* Focus Indicators - אינדיקטורים לפוקוס */
+*:focus-visible {
+  outline: 3px solid #D4AF37 !important;
+  outline-offset: 2px !important;
+  border-radius: 4px;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 3px solid #D4AF37 !important;
+  outline-offset: 2px !important;
+  box-shadow: 0 0 0 4px rgba(212, 175, 55, 0.2) !important;
+}
+
+/* Keyboard Navigation - ניווט במקלדת */
+.keyboard-navigation *:focus {
+  outline: 3px solid #D4AF37;
+  outline-offset: 2px;
+}
+
+/* Remove animations for users who prefer reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Improve color contrast - שיפור ניגודיות צבעים */
+::selection {
+  background-color: #D4AF37;
+  color: #000;
+}
+
+::-moz-selection {
+  background-color: #D4AF37;
+  color: #000;
+}
+
+/* Screen reader only content */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+/* Form accessibility improvements */
+label {
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+  display: block;
+}
+
+/* Show validation only on form submission or blur */
+input:invalid:not(:placeholder-shown),
+textarea:invalid:not(:placeholder-shown),
+select:invalid {
+  border-color: #ff4444;
+}
+
+input:focus:invalid,
+textarea:focus:invalid,
+select:focus:invalid {
+  outline-color: #ff4444;
+}
+
+/* Button accessibility */
+button:disabled,
+input:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Link styling for better accessibility */
+a {
+  text-decoration: underline;
+  text-decoration-skip-ink: auto;
+}
+
+a:hover,
+a:focus {
+  text-decoration-thickness: 2px;
+}
+
+/* Image accessibility */
+img:not([alt]) {
+  outline: 3px solid red !important;
+}
+
+/* Table accessibility */
+table {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+th {
+  text-align: right;
+  font-weight: 700;
+  background-color: rgba(212, 175, 55, 0.2);
+}
+
+td,
+th {
+  padding: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* Print styles */
+@media print {
+  *,
+  *::before,
+  *::after {
+    background: transparent !important;
+    color: #000 !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+
+  a,
+  a:visited {
+    text-decoration: underline;
+  }
+
+  a[href]::after {
+    content: " (" attr(href) ")";
+  }
+
+  img {
+    page-break-inside: avoid;
+  }
+
+  p,
+  h2,
+  h3 {
+    orphans: 3;
+    widows: 3;
+  }
+
+  h2,
+  h3 {
+    page-break-after: avoid;
+  }
+}
+
+/* RTL Support - תמיכה בעברית */
+[dir="rtl"] {
+  text-align: right;
+  direction: rtl;
+}
+
+[dir="rtl"] .skip-link {
+  left: auto;
+  right: -9999px;
+  border-radius: 0 0 0 8px;
+}
+
+[dir="rtl"] .skip-link:focus {
+  right: 0;
+  left: auto;
+}
+

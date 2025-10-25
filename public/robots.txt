@@ -1,0 +1,7 @@
+# https://www.robotstxt.org/robotstxt.html
+# Colors of Heaven - Painting Services
+User-agent: *
+Allow: /
+
+# Sitemap
+Sitemap: https://colorsofheaven.com/sitemap.xml
