@@ -68,6 +68,10 @@ const Hero = () => {
     });
   }, []);
 
+  // URL for desktop and mobile images
+  const desktopImage = '/static/media/exterior.d72519c31105e8b981f4.jpg';
+  const mobileImage = require('../../assets/images/mobile.jpg');
+
   return (
     <Box
       ref={containerRef}
@@ -75,7 +79,7 @@ const Hero = () => {
         minHeight: '100vh',
         position: 'relative',
         overflow: 'hidden',
-        background: 'linear-gradient(45deg, rgba(26,26,26,0.95) 0%, rgba(10,10,10,0.95) 100%)',
+        background: 'linear-gradient(45deg, rgba(26,26,26,0.7) 0%, rgba(10,10,10,0.7) 100%)',
         '&::before': {
           content: '""',
           position: 'absolute',
@@ -83,8 +87,13 @@ const Hero = () => {
           left: 0,
           right: 0,
           bottom: 0,
-          backgroundImage: 'url("/images/pattern.png")',
-          opacity: 0.05,
+          backgroundImage: {
+            xs: `url(${mobileImage})`,  // Mobile image
+            md: `url("${desktopImage}")`, // Desktop image
+          },
+          backgroundSize: 'cover',
+          backgroundPosition: 'center',
+          opacity: 0.6,
           zIndex: 1,
         },
       }}
