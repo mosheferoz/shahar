@@ -16,11 +16,11 @@ const AnimatedBackground = () => {
       <ambientLight intensity={0.5} />
       <pointLight position={[10, 10, 10]} />
       <Cloud
-        opacity={0.5}
-        speed={0.4}
-        width={10}
-        depth={1.5}
-        segments={20}
+        opacity={0.8}
+        speed={0.6}
+        width={12}
+        depth={2}
+        segments={25}
       />
     </Canvas>
   );
@@ -93,7 +93,7 @@ const Hero = () => {
           },
           backgroundSize: 'cover',
           backgroundPosition: 'center',
-          opacity: 0.6,
+          opacity: 0.4,
           zIndex: 1,
         },
       }}
